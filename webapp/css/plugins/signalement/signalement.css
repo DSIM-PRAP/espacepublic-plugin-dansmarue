@@ -764,3 +764,17 @@ legend {
 #rejet-signalement-form .custom-control.custom-checkbox { display: flex; align-items: flex-start; gap: .45rem; margin-bottom: .5rem; padding-left: 0; }
 #rejet-signalement-form .custom-control.custom-checkbox > .custom-control-input { position: static; opacity: 1; flex: 0 0 auto; margin-top: .25rem; width: auto; }
 #rejet-signalement-form .custom-control.custom-checkbox > .custom-control-label { flex: 1 1 auto; }
+/* Retour recette #5 : sur la creation de feuille de tournee, les titres des listes de types
+   (<span class="titreSelect">, injectes par le multiSelect) etaient en 15px/700 alors que les
+   autres libelles de filtre de la page (Etat, Priorite, Ville... rendus en .form-label par
+   @formGroup) sont en 14px/500. Meme couleur de part et d'autre : on aligne taille et graisse. */
+.ms-container .titreSelect {
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+/* Retour recette #5 : sur Gestion des feuilles de tournee, les 2 plages de dates faisaient
+   229 px chacune dans un conteneur de 457 px -> elles debordaient d un pixel et passaient a la
+   ligne. On resserre les champs (comme sur Gestion des anomalies) pour les garder sur une ligne. */
+.input-daterange.fdt-daterange input.form-control { width: 110px; }

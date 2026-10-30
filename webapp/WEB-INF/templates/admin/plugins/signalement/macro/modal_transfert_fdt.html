@@ -6,9 +6,7 @@
 	      <@tform method='post' action='jsp/admin/plugins/signalement/TransfertFeuilleDeTournee.jsp' id='form-transfert'>
 	      <div class="modal-header">
 	        <h3 class="modal-title">#i18n{dansmarue.tournee.transfert.fdt.title}</h3>
-	        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-	          <span aria-hidden="true">&times;</span>
-	        </button>
+	        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 	      </div>
 	      <div class="modal-body">
 			<div class="row">
@@ -25,7 +23,7 @@
 	      </div>
 	      <div class="modal-footer">
 		    <@button class="btn btn-paris btn-red" type='submit' params='onclick="return checkMailDestinatairesTransfert();"' name='export' title='Transf&eacute;rer' />
-	        <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+	        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
 	      </div>
 	      </@tform>
 	    </div>

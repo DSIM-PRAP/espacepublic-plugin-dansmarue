@@ -16,9 +16,9 @@
 			</div>
 			<div class="col-12 col-sm-12 col-md-9 col-lg-9">
 				<@formGroup labelFor='dateCreationDebut' labelKey='#i18n{dansmarue.tournee.recherche.date.creation}'>
-					<div class="input-daterange">
+					<div class="input-daterange fdt-daterange">
 						<div class="col-1"> #i18n{dansmarue.tournee.recherche.date.creation.du}</div>
-						<div class="col-5 ">
+						<div class="col-3 ">
 							<div class="input-group">
 								<div class="input-group-text">
 									<span class="bi bi-calendar"></span>
@@ -28,10 +28,10 @@
 							</div>
 						</div>
 					</div>
-					<div class="input-daterange">
+					<div class="input-daterange fdt-daterange">
 						<div class="col-1">#i18n{dansmarue.tournee.recherche.date.creation.au}
 						</div>
-						<div class="col-5">
+						<div class="col-3">
 							<div class="input-group">
 								<div class="input-group-text">
 									<span class="bi bi-calendar"></span>
@@ -42,8 +42,8 @@
 						</div>
 					</div>
 				</@formGroup>
-				<@button type='submit' class="btn btn-paris btn-red" name='action_doSearchFDT' buttonIcon='search' title='#i18n{dansmarue.rechercher}' />
-				<@button name='reinit' class="btn btn-paris btn-blue" title='#i18n{dansmarue.reinitialiser}' params ='onclick="deleteFields()"' />
+				<@button type='submit' size='lg' class="btn btn-paris btn-red" name='action_doSearchFDT' buttonIcon='search' title='#i18n{dansmarue.rechercher}' />
+				<@button name='reinit' size='lg' class="btn btn-paris btn-blue" title='#i18n{dansmarue.reinitialiser}' params ='onclick="deleteFields()"' />
 			</div>
 		</@tform>
 	</@boxBody>

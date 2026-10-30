@@ -254,9 +254,7 @@
 	      <@tform method='post' action='jsp/admin/plugins/signalement/ManageFeuilleDeTournee.jsp' id="form-saveFdt">
 	      <div class="modal-header">
 	        <h3 class="modal-title">#i18n{dansmarue.tournee.select.popup.title}</h3>
-	        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-	          <span aria-hidden="true">&times;</span>
-	        </button>
+	        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 	      </div>
 	      <div class="modal-body">
 	        <div class="col-lg-12 fdt-modal-save">
@@ -271,7 +269,7 @@
 	      <input id="param_save_fdt_name_prefix" name="param_save_fdt_name_prefix" type="hidden" value="#dskey{sitelabels.site_property.feuilledetournee.nom.prefix}${user_entite}_">
 	      <div class="modal-footer">
 		    <@button class="btn btn-paris btn-red" id="submitFDT" type='submit' name='action_dosaveFDT' title='#i18n{dansmarue.saveSignalement.save}' params='onclick="checkNameValue()"' />
-	        <button type="button" class="btn btn-secondary" data-dismiss="modal">#i18n{dansmarue.saveSignalement.cancel}</button>
+	        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">#i18n{dansmarue.saveSignalement.cancel}</button>
 	      </div>
 	      </@tform>
 	    </div>
@@ -294,7 +292,7 @@
 	      </div>
 	      <div class="modal-footer">
 		    <@button class="btn btn-paris btn-red"  title='Oui' params='onclick="validateUpdateFDT()"' />
-	        <button type="button" class="btn btn-secondary" data-dismiss="modal">Non</button>
+	        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Non</button>
 	      </div>
 	    </div>
 	  </div>

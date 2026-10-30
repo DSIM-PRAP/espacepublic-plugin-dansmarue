@@ -31,7 +31,7 @@
 						</div>
 						<div class="col-2 col-sm-2 col-md-2 col-lg-2">
 							<@button type='submit' class="" name='action_doLoadFilter' title='#i18n{dansmarue.charger}' />
-							<@button id='deleteFilterButton' buttonIcon='trash' class="btn btn-paris btn-red" params='data-bs-toggle="modal" onClick="deleteFilter()"'/>
+							<@button id='deleteFilterButton' buttonIcon='trash' class="btn btn-paris btn-red" params='onClick="deleteFilter()"'/>
 						</div>
 					</div>	
 				</div>
@@ -42,16 +42,14 @@
 					<div class="modal-content">
 					  <div class="modal-header">
 						<h5 class="modal-title" id="deleteModalLabel">Supprimer un filtre de recherche</h5>
-						<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-						  <span aria-hidden="true">&times;</span>
-						</button>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 					  </div>
 					  <div class="modal-body">
 						<p>Etes vous sur de vouloir supprimer le filtre <i id="idFilterNameDelete"></i> ? </p>
 					  </div>
 					  <div class="modal-footer">
 						<@button class="btn btn-paris btn-red" type='submit' name='action_doDeleteFilter' title='Confirmer' />
-						<button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
 					  </div>
 					</div>
 				  </div>
@@ -294,9 +292,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="saveModalLabel">Sauvegarder un filtre de recherche</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
         <label>Createur</label><input type='text' name="param_search_filter_creator" value="${search_filter_creator!}" readonly/></br>
@@ -307,7 +303,7 @@
       </div>
       <div class="modal-footer">
 	    <@button  id="submitFilterSearch" class="btn btn-paris btn-red" type='submit' params='onclick="checkNameFilterValue()"' name='action_doSaveFilter' title='Enregistrer' />
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
       </div>
     </div>
   </div>
@@ -330,32 +326,15 @@
       </div>
       <div class="modal-footer">
 	    <@button class="btn btn-paris btn-red" type='submit' name='action_doUpdateFilter' title='Oui' />
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Non</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Non</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Modal Delete filtre-->
-<div class="modal fade" id="deleteFilterModal" tabindex="-1" role="dialog" aria-labelledby="deleteFilterModal" aria-hidden="true">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="deleteModalLabel">Supprimer un filtre de recherche</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <p>Etes vous sur de vouloir supprimer le filtre <i id="idFilterNameDelete"></i> ? </p>
-      </div>
-      <div class="modal-footer">
-	    <@button class="btn btn-paris btn-red" type='submit' name='action_doDeleteFilter' title='Confirmer' />
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
-      </div>
-    </div>
-  </div>
-</div>
+<#-- MPT BS5 (retour recette #5) : cette modale << Supprimer un filtre >> faisait DOUBLON avec
+     celle du premier formulaire (meme id deleteFilterModal). Un id duplique rend
+     getElementById/data-bs-target ambigus ; seule la premiere est ouverte. Doublon supprime. -->
 
 </@tform>
 
@@ -410,14 +389,15 @@ span.textbox input {
 
 var isFilterSearchNameOk = false;
 
+/* MPT BS5 (retour recette #5) : la suppression de filtre ne faisait plus rien. L'ouverture de la
+   modale reposait sur l'attribut data-target (Bootstrap 3/4), ignore par BS5 qui attend
+   data-bs-target ; et le re-declenchement par $('#deleteFilterButton').click() rappelait
+   l'onClick du bouton, donc deleteFilter() en boucle. On ouvre desormais la modale par l'API BS5. */
 function deleteFilter() {
   let nameSelectedFilter = $( "#filtre option:selected" ).text();
   if (nameSelectedFilter.trim().length > 0) {
-     $('#deleteFilterButton').attr('data-target','#deleteFilterModal');
 	 $('#idFilterNameDelete').text(nameSelectedFilter);
-	 $('#deleteFilterButton').click();
-  }else {
-     $('#deleteFilterButton').attr('data-target','#nothing');
+	 bootstrap.Modal.getOrCreateInstance(document.getElementById('deleteFilterModal')).show();
   }
 }
 
@@ -612,6 +592,16 @@ $('#typologieSelect').multiSelect({
 
 $.getScript("jsp/admin/plugins/leaflet/DoGetAutocomplete.jsp", function(data){
 	addAutocomplete("filter_adresse",null);
+});
+
+/* MPT BS5 (retour recette #5) : data-bs-toggle="buttons" (BS3/4) a ete supprime -> au clic
+   individuel sur un bouton-bascule Etat / Priorite / Ville, la case bascule bien mais la classe
+   .active n'est plus synchronisee, donc rien ne change a l'ecran. On resynchronise .active avec
+   l'etat coche a chaque changement. Les boutons Tout selectionner/deselectionner gerent deja
+   .active de leur cote (mise a jour programmatique, sans evenement change).
+   Correctif identique a celui de manage_signalement.html (retour BA #3, R3-2). */
+$(document).on("change", "label[checkType] > input[type='checkbox']", function() {
+	$(this).closest("label[checkType]").toggleClass("active", this.checked);
 });
 </script>
 

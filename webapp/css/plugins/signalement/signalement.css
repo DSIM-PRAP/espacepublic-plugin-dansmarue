@@ -517,6 +517,14 @@ label.btn-checkbox > [type='checkbox']{
 
 #exportFDTModal .modal-dialog, #transfertFDTModal .modal-dialog {
 	width: 75% !important;
+	max-width: 75% !important;
+}
+
+/* La zone de saisie des destinataires porte un attribut cols, donc une largeur intrinsèque, et
+   aucune classe form-control : la borner à sa colonne évite tout débordement si la pop-in
+   rétrécit (fenêtre étroite, zoom). */
+#exportFDTModal textarea, #transfertFDTModal textarea {
+	max-width: 100%;
 }
 
 #exportFDTModal .modal-header, #transfertFDTModal .modal-header  {

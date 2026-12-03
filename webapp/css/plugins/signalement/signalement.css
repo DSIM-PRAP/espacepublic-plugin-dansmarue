@@ -764,6 +764,18 @@ legend {
 #unitree-search #adv-form .form-group { display: inline-block; vertical-align: middle; margin-right: .5rem; }
 /* Icone d'action rendue en image (ex. module sira) : la caler a la taille d'une icone de bouton. */
 #manage-units .unit-action-icon { height: 1em; width: auto; vertical-align: middle; }
+/* Retour de recette client du 2026-12-02, R3 - arbre des entites (ManageUnits,
+   conteneur #tree). Les poignees + / - et les traits de l'arbre viennent du sprite d.png du theme
+   jstree "classic" ; ce sprite n'est plus peint sous Tabler, donc le niveau 3 reste replie et
+   devient inatteignable. Meme remede que pour les glyphicon morts de la montee (retours recette #4,
+   commit 67ccf9c d'espacepublic-plugin-dansmarue et commit c96b252
+   d'espacepublic-module-workflow-dansmarue) : la police Bootstrap Icons, servie par le theme sur
+   toutes les pages du BO. Ici le glyphe est pose en CSS par ::before, et non par une balise dans le
+   gabarit. Gris #808080 : la couleur mesuree sur la poignee v6. */
+#tree.jstree-classic li > ins.jstree-icon { background-image: none; font-family: bootstrap-icons; font-size: 13px; line-height: 18px; text-align: center; color: #808080; cursor: pointer; }
+#tree.jstree-classic li.jstree-closed > ins.jstree-icon::before { content: "\f4fd"; }
+#tree.jstree-classic li.jstree-open > ins.jstree-icon::before { content: "\f2e9"; }
+#tree.jstree-classic li.jstree-leaf > ins.jstree-icon::before { content: ""; }
 #sf-info-recap .sf-joindre .bootstrap-filestyle .form-control { flex: 1 1 auto; }
 
 /* Retour BA #3 (R3-6) — Rejeter l'anomalie : les motifs de rejet sont rendus en Bootstrap 4

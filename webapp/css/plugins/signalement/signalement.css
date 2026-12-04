@@ -647,9 +647,33 @@ label.btn-checkbox > [type='checkbox']{
 	color: #0C518A !important;
 	font-size: 18px !important;
 }
-/* Boutons d'action du plugin en MAJUSCULES (text-transform perdu avec le thème) */
+/* Charte BienVU : police des libellés de la fenêtre d'export et couleurs des boutons, décisions du
+   2026-12-03 (option B, écrans BienVU seulement ; police limitée aux libellés d'export). Ces règles
+   vivaient dans site-bienvu/webapp/css/admin_bo.css, dont la déclaration a disparu de la surcharge
+   admin_header.html au commit site-bienvu 04acb42. Les URL sont relatives à CETTE feuille de style :
+   de css/plugins/signalement/ vers css/fonts/, soit ../../fonts/. La source svg des règles
+   d'origine est retirée : les fichiers .svg n'existent pas. */
+@font-face {
+	font-family: 'Montserrat-Light';
+	src: url("../../fonts/Montserrat-Light-webfont.eot");
+	src: url("../../fonts/Montserrat-Light-webfont.eot?#iefix") format("embedded-opentype"), url("../../fonts/Montserrat-Light-webfont.woff2") format("woff2"), url("../../fonts/Montserrat-Light-webfont.woff") format("woff"), url("../../fonts/Montserrat-Light-webfont.ttf") format("truetype");
+	font-weight: 300;
+	font-style: normal;
+}
+
+/* Boutons d'action du plugin : casse et couleurs de la charte, perdues avec le thème.
+   Le sélecteur double (.btn-paris.btn-red) suffit à passer devant la règle .btn-red de Tabler,
+   sans !important, et borne la reprise aux boutons de charte du plugin. */
 .btn-paris {
 	text-transform: uppercase;
+}
+.btn-paris.btn-red {
+	background-color: #df225a;
+	border-color: #df225a;
+}
+.btn-paris.btn-blue {
+	background-color: #0c518a;
+	border-color: #0c518a;
 }
 /* Tables de gestion / référentiel : en-tête grisé + zebra striping (fidélité v6 ; Tabler rend les
    tables tout blanc). Générique à toutes les tables des cartes du plugin, SAUF la liste principale

@@ -48,8 +48,8 @@
 						<p>Etes vous sur de vouloir supprimer le filtre <i id="idFilterNameDelete"></i> ? </p>
 					  </div>
 					  <div class="modal-footer">
-						<@button class="btn btn-paris btn-red" type='submit' name='action_doDeleteFilter' title='Confirmer' />
-						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+						<button type="submit" name="action_doDeleteFilter" title="Confirmer" class="btn btn-paris btn-red">Confirmer</button>
+						<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
 					  </div>
 					</div>
 				  </div>
@@ -302,8 +302,8 @@
 		<textarea name="param_search_filter_comment" rows='4' cols='50' maxlength='200'>${search_filter_comment!}</textarea>
       </div>
       <div class="modal-footer">
-	    <@button  id="submitFilterSearch" class="btn btn-paris btn-red" type='submit' params='onclick="checkNameFilterValue()"' name='action_doSaveFilter' title='Enregistrer' />
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+	    <button type="submit" id="submitFilterSearch" name="action_doSaveFilter" title="Enregistrer" class="btn btn-paris btn-red" onclick="checkNameFilterValue()">Enregistrer</button>
+	    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
       </div>
     </div>
   </div>
@@ -325,8 +325,8 @@
 		<p>Voulez-vous &eacute;craser ce filtre existant ? </p>
       </div>
       <div class="modal-footer">
-	    <@button class="btn btn-paris btn-red" type='submit' name='action_doUpdateFilter' title='Oui' />
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Non</button>
+	    <button type="submit" name="action_doUpdateFilter" title="Oui" class="btn btn-paris btn-red">Oui</button>
+	    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Non</button>
       </div>
     </div>
   </div>

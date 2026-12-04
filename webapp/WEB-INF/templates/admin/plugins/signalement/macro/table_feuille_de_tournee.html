@@ -268,8 +268,8 @@
 	      </div>
 	      <input id="param_save_fdt_name_prefix" name="param_save_fdt_name_prefix" type="hidden" value="#dskey{sitelabels.site_property.feuilledetournee.nom.prefix}${user_entite}_">
 	      <div class="modal-footer">
-		    <@button class="btn btn-paris btn-red" id="submitFDT" type='submit' name='action_dosaveFDT' title='#i18n{dansmarue.saveSignalement.save}' params='onclick="checkNameValue()"' />
-	        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">#i18n{dansmarue.saveSignalement.cancel}</button>
+		    <button type="submit" id="submitFDT" name="action_dosaveFDT" title="#i18n{dansmarue.saveSignalement.save}" class="btn btn-paris btn-red" onclick="checkNameValue()">#i18n{dansmarue.saveSignalement.save}</button>
+		    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">#i18n{dansmarue.saveSignalement.cancel}</button>
 	      </div>
 	      </@tform>
 	    </div>
@@ -291,8 +291,8 @@
 	      	</span>
 	      </div>
 	      <div class="modal-footer">
-		    <@button class="btn btn-paris btn-red"  title='Oui' params='onclick="validateUpdateFDT()"' />
-	        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Non</button>
+		    <button type="button" title="Oui" class="btn btn-paris btn-red" onclick="validateUpdateFDT()">Oui</button>
+		    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Non</button>
 	      </div>
 	    </div>
 	  </div>

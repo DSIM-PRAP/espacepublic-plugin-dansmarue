@@ -198,8 +198,8 @@
 	      <input id="param_save_fdt_name_prefix" name="param_save_fdt_name_prefix" type="hidden" value="#dskey{sitelabels.site_property.feuilledetournee.nom.prefix}${user_entite}_">
 	      <input id="idFeuilleDeTournee" name="idFeuilleDeTournee" type="hidden" value="${feuille_de_tournee.id}">
 	      <div class="modal-footer">
-		    <@button class="btn btn-paris btn-red" id="submitFDT" type='submit' name='action_doUpdateFDT' title='#i18n{dansmarue.saveSignalement.save}' />
-	        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">#i18n{dansmarue.saveSignalement.cancel}</button>
+		    <button type="submit" id="submitFDT" name="action_doUpdateFDT" title="#i18n{dansmarue.saveSignalement.save}" class="btn btn-paris btn-red">#i18n{dansmarue.saveSignalement.save}</button>
+		    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">#i18n{dansmarue.saveSignalement.cancel}</button>
 	      </div>
 	      </@tform>
 	    </div>
